@@ -1,0 +1,90 @@
+name: Proxy Server
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  proxy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install sing-box and start proxy
+        shell: bash
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/sb" tunnels proxy-live
+          cd "$RUNNER_TEMP/sb"
+          URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep browser_download_url | grep 'linux-amd64.tar.gz' | grep -v legacy | head -1 | cut -d'"' -f4)
+          echo "Downloading $URL"
+          curl -sL -o sb.tar.gz "$URL"
+          tar -xzf sb.tar.gz
+          BIN=$(find . -name sing-box -type f | head -1)
+          cp "$BIN" ./sing-box
+          cat > config.json <<'EOF'
+          {
+            "log": { "level": "info", "timestamp": true },
+            "inbounds": [
+              {
+                "type": "mixed",
+                "tag": "proxy-in",
+                "listen": "0.0.0.0",
+                "listen_port": 2080,
+                "users": [{ "username": "global", "password": "s5GDLKrzLax8r829Bt2K" }]
+              }
+            ],
+            "outbounds": [{ "type": "direct", "tag": "direct" }],
+            "route": { "final": "direct" }
+          }
+          EOF
+          ./sing-box check -c config.json
+          nohup ./sing-box run -c config.json > "$GITHUB_WORKSPACE/singbox.log" 2>&1 &
+          sleep 3
+          echo "Proxy exit IP: $(curl -s --max-time 15 --proxy 'socks5h://global:s5GDLKrzLax8r829Bt2K@127.0.0.1:2080' https://api.ipify.org)"
+          echo "Direct IP: $(curl -s --max-time 15 https://api.ipify.org)"
+
+      - name: Start public tunnels
+        shell: bash
+        run: |
+          set +e
+          cd "$GITHUB_WORKSPACE"
+          curl -sL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          nohup ./cloudflared tunnel --url http://127.0.0.1:2080 > tunnels/cloudflare.log 2>&1 &
+          nohup npx -y localtunnel --port 2080 > tunnels/localtunnel.log 2>&1 &
+          nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 serveo.net > tunnels/serveo.log 2>&1 &
+          nohup ssh -tt -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 a.pinggy.io > tunnels/pinggy.log 2>&1 &
+          nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 2080:127.0.0.1:2080 localhost.run > tunnels/localhostrun.log 2>&1 &
+          sleep 25
+          for f in tunnels/*.log; do echo "===== $f ====="; cat "$f"; done
+
+      - name: Keep alive 6h and publish tunnel endpoints
+        shell: bash
+        run: |
+          set +e
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( $(date +%s) + 21000 ))
+          while [ $(date +%s) -lt $end ]; do
+            {
+              echo "PUBLIC_IP=$(curl -s --max-time 10 https://api.ipify.org)"
+              echo "UPDATED=$(date -u +%FT%TZ)"
+              echo "RUN_ID=$GITHUB_RUN_ID"
+              for f in tunnels/*.log singbox.log; do
+                echo "===== $f ====="
+                tail -n 80 "$f" 2>/dev/null
+              done
+            } > proxy-live/status.txt
+            echo "===== STATUS ====="
+            cat proxy-live/status.txt
+            git add proxy-live/status.txt
+            git commit -m "proxy tunnels update" >/dev/null 2>&1
+            git push -f origin HEAD:refs/heads/proxy-live
+            sleep 30
+          done
