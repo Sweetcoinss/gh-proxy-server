@@ -22,12 +22,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sb" tunnels proxy-live
           ( while true; do ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 tcp@free.pinggy.io; echo "pinggy tcp exited $? $(date -u +%T)"; sleep 5; done ) > tunnels/pinggy.log 2>&1 &
           cd "$RUNNER_TEMP/sb"
-          URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep browser_download_url | grep 'linux-amd64.tar.gz' | grep -v legacy | head -1 | cut -d'"' -f4)
+          set -e
+          URL="https://github.com/SagerNet/sing-box/releases/download/v1.14.10/sing-box-1.14.10-linux-amd64.tar.gz"
           echo "Downloading $URL"
-          curl -sL -o sb.tar.gz "$URL"
+          curl -fsSL -o sb.tar.gz "$URL"
           tar -xzf sb.tar.gz
           BIN=$(find . -name sing-box -type f | head -1)
+          test -n "$BIN"
           cp "$BIN" ./sing-box
+          chmod +x ./sing-box
           cat > config.json <<'EOF'
           {
             "log": { "level": "info", "timestamp": true },
