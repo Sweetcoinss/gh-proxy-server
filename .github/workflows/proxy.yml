@@ -14,11 +14,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install sing-box and start proxy
+      - name: Install sing-box, start proxy and tunnel (fast)
         shell: bash
         run: |
-          set -e
+          set +e
+          cd "$GITHUB_WORKSPACE"
           mkdir -p "$RUNNER_TEMP/sb" tunnels proxy-live
+          ( while true; do ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 tcp@free.pinggy.io; echo "pinggy tcp exited $? $(date -u +%T)"; sleep 5; done ) > tunnels/pinggy.log 2>&1 &
           cd "$RUNNER_TEMP/sb"
           URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep browser_download_url | grep 'linux-amd64.tar.gz' | grep -v legacy | head -1 | cut -d'"' -f4)
           echo "Downloading $URL"
@@ -44,19 +46,11 @@ jobs:
           EOF
           ./sing-box check -c config.json
           nohup ./sing-box run -c config.json > "$GITHUB_WORKSPACE/singbox.log" 2>&1 &
-          sleep 3
-          echo "Proxy exit IP: $(curl -s --max-time 15 --proxy 'socks5h://global:s5GDLKrzLax8r829Bt2K@127.0.0.1:2080' https://api.ipify.org)"
-          echo "Direct IP: $(curl -s --max-time 15 https://api.ipify.org)"
-
-      - name: Start public tunnels
-        shell: bash
-        run: |
-          set +e
-          cd "$GITHUB_WORKSPACE"
-          ( while true; do ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 tcp@free.pinggy.io; echo "pinggy tcp exited $? $(date -u +%T)"; sleep 5; done ) > tunnels/pinggy.log 2>&1 &
-          sleep 12
+          sleep 2
+          echo "Proxy exit IP: $(curl -s --max-time 10 --proxy 'socks5h://global:s5GDLKrzLax8r829Bt2K@127.0.0.1:2080' https://api.ipify.org)"
+          for i in $(seq 1 15); do grep -q "tcp://" "$GITHUB_WORKSPACE/tunnels/pinggy.log" && break; sleep 1; done
           echo "===== tunnels/pinggy.log ====="
-          cat tunnels/pinggy.log
+          cat "$GITHUB_WORKSPACE/tunnels/pinggy.log"
 
       - name: Keep alive 6h and publish tunnel endpoints
         shell: bash
