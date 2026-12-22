@@ -57,10 +57,12 @@ jobs:
           chmod +x cloudflared
           nohup ./cloudflared tunnel --url http://127.0.0.1:2080 > tunnels/cloudflare.log 2>&1 &
           nohup npx -y localtunnel --port 2080 > tunnels/localtunnel.log 2>&1 &
-          nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 serveo.net > tunnels/serveo.log 2>&1 &
-          nohup ssh -tt -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 a.pinggy.io > tunnels/pinggy.log 2>&1 &
-          nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 2080:127.0.0.1:2080 localhost.run > tunnels/localhostrun.log 2>&1 &
-          sleep 25
+          ( for i in $(seq 1 30); do echo "attempt $i $(date -u +%T)"; ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 serveo.net; echo "serveo exited $?"; sleep 20; done ) > tunnels/serveo.log 2>&1 &
+          mkdir -p ~/.ssh
+          ssh-keygen -t ed25519 -f ~/.ssh/lhr_key -N "" -q
+          nohup ssh -i ~/.ssh/lhr_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 2080:127.0.0.1:2080 localhost.run > tunnels/localhostrun.log 2>&1 &
+          ( TERM=xterm-256color script -qec "ssh -tt -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o ServerAliveInterval=20 -R 0:127.0.0.1:2080 a.pinggy.io" /dev/null ) > tunnels/pinggy.log 2>&1 &
+          sleep 45
           for f in tunnels/*.log; do echo "===== $f ====="; cat "$f"; done
 
       - name: Keep alive 6h and publish tunnel endpoints
