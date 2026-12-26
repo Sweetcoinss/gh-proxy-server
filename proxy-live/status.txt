@@ -1,5 +1,5 @@
 PUBLIC_IP=135.232.200.201
-UPDATED=2026-12-26T04:57:48Z
+UPDATED=2026-12-26T04:58:19Z
 RUN_ID=51880705852
 --- endpoints found ---
 Allocated port 8
@@ -15,17 +15,6 @@ Allocated port 3
 https://dashboard.pinggy.io
 tcp://vrgon-135-232-200-201.run.pinggy-free.link:32959
 --- pinggy.log tail ---
-
-===========================
-Time exceeded
-===========================
-
-
-
-Connection to free.pinggy.io closed by remote host.
-pinggy tcp exited 255 02:58:02
-Pseudo-terminal will not be allocated because stdin is not a terminal.
-Allocated port 6 for remote forward to 127.0.0.1:2080
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
 tcp://pvgjw-135-232-200-201.run.pinggy-free.link:34957
@@ -45,6 +34,17 @@ Allocated port 3 for remote forward to 127.0.0.1:2080
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
 tcp://vrgon-135-232-200-201.run.pinggy-free.link:32959
+
+
+
+===========================
+Time exceeded
+===========================
+
+
+
+Connection to free.pinggy.io closed by remote host.
+pinggy tcp exited 255 04:58:14
 --- serveo.log tail ---
 --- localtunnel.log tail ---
 --- singbox.log tail ---
