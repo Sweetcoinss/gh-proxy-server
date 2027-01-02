@@ -1,5 +1,5 @@
 PUBLIC_IP=4.227.173.97
-UPDATED=2027-01-02T03:43:37Z
+UPDATED=2027-01-02T03:44:08Z
 RUN_ID=53242113396
 --- endpoints found ---
 Allocated port 5
@@ -13,12 +13,9 @@ Allocated port 5 for remote forward to 127.0.0.1:2080
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
 tcp://jjagq-4-227-173-97.run.pinggy-free.link:40937
-RB: 0, SB: 0, TC: 1, AC: 1               RB: 1089, SB: 3167, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 2, AC: 2               RB: 1795, SB: 7924, TC: 2, AC: 2               RB: 2104, SB: 8817, TC: 2, AC: 2               RB: 2621, SB: 9004, TC: 4, AC: 3               RB: 3435, SB: 9317, TC: 5, AC: 2               RB: 3934, SB: 10125, TC: 6, AC: 2               RB: 6011, SB: 17401, TC: 6, AC: 2               RB: 6105, SB: 17401, TC: 6, AC: 1               RB: 6105, SB: 17401, TC: 6, AC: 0               RB: 8431, SB: 21345, TC: 7, AC: 1               RB: 8431, SB: 22207, TC: 7, AC: 1               RB: 8431, SB: 22207, TC: 7, AC: 0               RB: 8599, SB: 22246, TC: 8, AC: 1               RB: 10757, SB: 27013, TC: 8, AC: 1               --- serveo.log tail ---
+RB: 0, SB: 0, TC: 1, AC: 1               RB: 1089, SB: 3167, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 2, AC: 2               RB: 1795, SB: 7924, TC: 2, AC: 2               RB: 2104, SB: 8817, TC: 2, AC: 2               RB: 2621, SB: 9004, TC: 4, AC: 3               RB: 3435, SB: 9317, TC: 5, AC: 2               RB: 3934, SB: 10125, TC: 6, AC: 2               RB: 6011, SB: 17401, TC: 6, AC: 2               RB: 6105, SB: 17401, TC: 6, AC: 1               RB: 6105, SB: 17401, TC: 6, AC: 0               RB: 8431, SB: 21345, TC: 7, AC: 1               RB: 8431, SB: 22207, TC: 7, AC: 1               RB: 8431, SB: 22207, TC: 7, AC: 0               RB: 8599, SB: 22246, TC: 8, AC: 1               RB: 10757, SB: 27013, TC: 8, AC: 1               RB: 10757, SB: 27013, TC: 8, AC: 0               RB: 13083, SB: 30959, TC: 9, AC: 1               RB: 13083, SB: 31821, TC: 9, AC: 1               --- serveo.log tail ---
 --- localtunnel.log tail ---
 --- singbox.log tail ---
-+0000 2027-01-02 03:28:39 [36mINFO[0m [[38;5;40m1146470895[0m 289ms] outbound/direct[direct]: outbound connection to api.ipify.org:443
-+0000 2027-01-02 03:28:42 [36mINFO[0m [[38;5;32m3979030759[0m 0ms] inbound/mixed[proxy-in]: inbound connection from 127.0.0.1:51880
-+0000 2027-01-02 03:28:42 [36mINFO[0m [[38;5;32m3979030759[0m 286ms] inbound/mixed[proxy-in]: [global] inbound connection to github.com:443
 +0000 2027-01-02 03:28:42 [36mINFO[0m [[38;5;32m3979030759[0m 286ms] outbound/direct[direct]: outbound connection to github.com:443
 +0000 2027-01-02 03:28:43 [36mINFO[0m [[38;5;45m2456885748[0m 0ms] inbound/mixed[proxy-in]: inbound connection from 127.0.0.1:51884
 +0000 2027-01-02 03:28:43 [31mERROR[0m [[38;5;45m2456885748[0m 63ms] inbound/mixed[proxy-in]: process connection from 127.0.0.1:51884: http: authentication failed, no Proxy-Authorization header
@@ -36,3 +33,6 @@ tcp://jjagq-4-227-173-97.run.pinggy-free.link:40937
 +0000 2027-01-02 03:38:41 [36mINFO[0m [[38;5;121m498347118[0m 0ms] inbound/mixed[proxy-in]: inbound connection from 127.0.0.1:36272
 +0000 2027-01-02 03:38:42 [36mINFO[0m [[38;5;121m498347118[0m 62ms] inbound/mixed[proxy-in]: [global] inbound connection to models.opencode.ai:443
 +0000 2027-01-02 03:38:42 [36mINFO[0m [[38;5;121m498347118[0m 62ms] outbound/direct[direct]: outbound connection to models.opencode.ai:443
++0000 2027-01-02 03:43:42 [36mINFO[0m [[38;5;223m1717273096[0m 0ms] inbound/mixed[proxy-in]: inbound connection from 127.0.0.1:33190
++0000 2027-01-02 03:43:42 [36mINFO[0m [[38;5;223m1717273096[0m 62ms] inbound/mixed[proxy-in]: [global] inbound connection to models.opencode.ai:443
++0000 2027-01-02 03:43:42 [36mINFO[0m [[38;5;223m1717273096[0m 62ms] outbound/direct[direct]: outbound connection to models.opencode.ai:443
