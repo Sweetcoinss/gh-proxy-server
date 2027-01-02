@@ -1,0 +1,25 @@
+PUBLIC_IP=4.227.173.97
+UPDATED=2027-01-02T03:28:36Z
+RUN_ID=53242113396
+--- endpoints found ---
+Allocated port 5
+127.0.0.1:2080
+https://dashboard.pinggy.io
+tcp://jjagq-4-227-173-97.run.pinggy-free.link:40937
+--- pinggy.log tail ---
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Warning: Permanently added '[free.pinggy.io]:443' (RSA) to the list of known hosts.
+Allocated port 5 for remote forward to 127.0.0.1:2080
+You are not authenticated.
+Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
+tcp://jjagq-4-227-173-97.run.pinggy-free.link:40937
+--- serveo.log tail ---
+--- localtunnel.log tail ---
+--- singbox.log tail ---
++0000 2027-01-02 03:28:34 [36mINFO[0m inbound/mixed[proxy-in]: tcp server started at 0.0.0.0:2080
++0000 2027-01-02 03:28:34 [36mINFO[0m network: updated default interface eth0, index 2
++0000 2027-01-02 03:28:34 [36mINFO[0m network: updated network environment: gateway 10.1.0.1, gateway_mac 12:34:56:78:9a:bc
++0000 2027-01-02 03:28:34 [36mINFO[0m sing-box started (0.00s)
++0000 2027-01-02 03:28:36 [36mINFO[0m [[38;5;228m4108899075[0m 0ms] inbound/mixed[proxy-in]: inbound connection from 127.0.0.1:37982
++0000 2027-01-02 03:28:36 [36mINFO[0m [[38;5;228m4108899075[0m 0ms] inbound/mixed[proxy-in]: [global] inbound connection to api.ipify.org:443
++0000 2027-01-02 03:28:36 [36mINFO[0m [[38;5;228m4108899075[0m 0ms] outbound/direct[direct]: outbound connection to api.ipify.org:443
