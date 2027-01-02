@@ -1,5 +1,5 @@
 PUBLIC_IP=4.227.173.97
-UPDATED=2027-01-02T03:30:09Z
+UPDATED=2027-01-02T03:30:40Z
 RUN_ID=53242113396
 --- endpoints found ---
 Allocated port 5
@@ -13,7 +13,7 @@ Allocated port 5 for remote forward to 127.0.0.1:2080
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
 tcp://jjagq-4-227-173-97.run.pinggy-free.link:40937
-RB: 0, SB: 0, TC: 1, AC: 1               RB: 1089, SB: 3167, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 2, AC: 2               RB: 1795, SB: 7924, TC: 2, AC: 2               RB: 2104, SB: 8817, TC: 2, AC: 2               RB: 2621, SB: 9004, TC: 4, AC: 3               RB: 3435, SB: 9317, TC: 5, AC: 2               RB: 3934, SB: 10125, TC: 6, AC: 2               RB: 6011, SB: 17401, TC: 6, AC: 2               RB: 6105, SB: 17401, TC: 6, AC: 1               --- serveo.log tail ---
+RB: 0, SB: 0, TC: 1, AC: 1               RB: 1089, SB: 3167, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 1, AC: 1               RB: 1089, SB: 3867, TC: 2, AC: 2               RB: 1795, SB: 7924, TC: 2, AC: 2               RB: 2104, SB: 8817, TC: 2, AC: 2               RB: 2621, SB: 9004, TC: 4, AC: 3               RB: 3435, SB: 9317, TC: 5, AC: 2               RB: 3934, SB: 10125, TC: 6, AC: 2               RB: 6011, SB: 17401, TC: 6, AC: 2               RB: 6105, SB: 17401, TC: 6, AC: 1               RB: 6105, SB: 17401, TC: 6, AC: 0               --- serveo.log tail ---
 --- localtunnel.log tail ---
 --- singbox.log tail ---
 +0000 2027-01-02 03:28:34 [36mINFO[0m sing-box started (0.00s)
