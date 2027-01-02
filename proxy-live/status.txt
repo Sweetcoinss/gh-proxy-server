@@ -1,5 +1,5 @@
 PUBLIC_IP=4.227.173.97
-UPDATED=2027-01-02T07:28:51Z
+UPDATED=2027-01-02T07:29:22Z
 RUN_ID=53242113396
 --- endpoints found ---
 Allocated port 5
@@ -18,23 +18,11 @@ Allocated port 7
 127.0.0.1:2080
 https://dashboard.pinggy.io
 tcp://gyttu-4-227-173-97.run.pinggy-free.link:38695
+Allocated port 4
+127.0.0.1:2080
+https://dashboard.pinggy.io
+tcp://wwjpy-4-227-173-97.run.pinggy-free.link:46811
 --- pinggy.log tail ---
-
-===========================
-Time exceeded
-===========================
-
-
-
-Connection to free.pinggy.io closed by remote host.
-pinggy tcp exited 255 05:28:41
-Pseudo-terminal will not be allocated because stdin is not a terminal.
-Allocated port 9 for remote forward to 127.0.0.1:2080
-You are not authenticated.
-Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://ndqta-4-227-173-97.run.pinggy-free.link:37499
-
-
 
 ===========================
 Time exceeded
@@ -49,6 +37,22 @@ Allocated port 7 for remote forward to 127.0.0.1:2080
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
 tcp://gyttu-4-227-173-97.run.pinggy-free.link:38695
+
+
+
+===========================
+Time exceeded
+===========================
+
+
+
+Connection to free.pinggy.io closed by remote host.
+pinggy tcp exited 255 07:28:54
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Allocated port 4 for remote forward to 127.0.0.1:2080
+You are not authenticated.
+Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
+tcp://wwjpy-4-227-173-97.run.pinggy-free.link:46811
 --- serveo.log tail ---
 --- localtunnel.log tail ---
 --- singbox.log tail ---
